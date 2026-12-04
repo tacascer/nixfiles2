@@ -62,7 +62,7 @@ in
 
       approval_policy = "on-request";
       approvals_reviewer = "auto_review";
-      model = "gpt-6.1-sol";
+      model = "gpt-6.2-astra";
       model_provider = "openai";
       sandbox_mode = "read-only";
       web_search = "cached";
