@@ -32,22 +32,6 @@
         "type": "github"
       }
     },
-    "asd-ste100-skill": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796037440,
-        "narHash": "sha256-aRssIyWgDVdanf1hC0oUMigK6/23dcPQ/Jfo8EO3tOA=",
-        "owner": "danyuchn",
-        "repo": "asd-ste100-skill",
-        "rev": "b390edb3521d5bc53f9cba0d4f2abfd7311464c7",
-        "type": "github"
-      },
-      "original": {
-        "owner": "danyuchn",
-        "repo": "asd-ste100-skill",
-        "type": "github"
-      }
-    },
     "base16": {
       "inputs": {
         "fromYaml": "fromYaml"
@@ -683,7 +667,6 @@
       "inputs": {
         "ai-plugins": "ai-plugins",
         "anthropic-skills": "anthropic-skills",
-        "asd-ste100-skill": "asd-ste100-skill",
         "blueprint": "blueprint",
         "claude-mem": "claude-mem",
         "dms": "dms",

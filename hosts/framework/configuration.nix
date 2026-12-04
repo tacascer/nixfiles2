@@ -36,7 +36,7 @@
     flake.nixosModules.claude-code
     flake.nixosModules.matt-pocock-skills
     flake.nixosModules.marketing-skills
-    flake.nixosModules.asd-ste100
+    flake.nixosModules.agent-writing
     flake.nixosModules.design-skills
     flake.nixosModules.codex
     flake.nixosModules.chatgpt
