@@ -68,6 +68,10 @@
 
   # Enable networking
   networking.networkmanager.enable = true;
+  networking.nameservers = [
+    "8.8.8.8"
+    "1.1.1.1"
+  ];
 
   # Set your time zone.
   time.timeZone = "Europe/London";
