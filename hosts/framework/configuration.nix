@@ -73,6 +73,9 @@
     "1.1.1.1"
   ];
 
+  # Don't allow networkmanager to pull down DNS using the local router
+  networking.networkmanager.dns = "none";
+
   # Set your time zone.
   time.timeZone = "Europe/London";
 
