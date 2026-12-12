@@ -29,19 +29,19 @@ let
     "impeccable"
   ]
   ++ map installedName emilSkills;
-  engineVersion = "0.1.35";
+  engineVersion = "0.1.42";
   engineTargets = {
     x86_64-linux = {
       target = "linux-x64";
-      sha256 = "a11f6e63263cb2f8e7500aea6c1f9a46194a7ed305c2c22054f166c019fb8334";
+      sha256 = "13b32165c37a693bfc3f2a066f4f0ffe7941fa78740199ac3152f0ea8129a274";
     };
     aarch64-linux = {
       target = "linux-arm64";
-      sha256 = "51a8991b6326c714051179a87319061be06a78cfb1952b6fb09fb6793ae35a09";
+      sha256 = "4c87027de8f631e97ff9ce35abf6c5a4589fb533fe13c5d0110e11a526b5b3f8";
     };
     aarch64-darwin = {
       target = "darwin-arm64";
-      sha256 = "04bf9aec5d6718aac12c67576d693fee6c7e1b72c6fa98248ab27a69c18d1f34";
+      sha256 = "c040e2a2f1d766e37c0e94c46d64a6ef779bc083c2eb200cdefea4d567d0e4da";
     };
   };
   engineTarget = engineTargets.${pkgs.stdenv.hostPlatform.system};
