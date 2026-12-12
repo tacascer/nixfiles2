@@ -31,6 +31,7 @@
     flake.nixosModules.obsidian
     flake.nixosModules."proton-vpn"
     flake.nixosModules.signal
+    flake.nixosModules.wechat
     flake.nixosModules.opencode
     flake.nixosModules.claude-code
     flake.nixosModules.matt-pocock-skills
