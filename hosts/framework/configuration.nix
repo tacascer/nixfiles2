@@ -82,8 +82,7 @@
   # Don't allow networkmanager to pull down DNS using the local router
   networking.networkmanager.dns = "none";
 
-  # Set your time zone.
-  time.timeZone = "Europe/London";
+  services.automatic-timezoned.enable = true;
 
   # Select internationalisation properties.
   i18n.defaultLocale = "en_GB.UTF-8";
