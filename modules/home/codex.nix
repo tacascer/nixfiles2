@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  osConfig,
   codexPackage,
   codexTimSkillsPlugin,
   codexTrustedProjectsRelativeToHome ? [ ],
@@ -8,6 +9,7 @@
 }:
 let
   homeDirectory = config.home.homeDirectory;
+  isFramework = osConfig.networking.hostName == "framework";
 
   resolveTrustedProjectPath =
     relativePath:
@@ -54,7 +56,7 @@ in
     context = ./agent-home-instructions.md;
     plugins = [ codexTimSkillsPlugin ];
     settings = {
-      model_reasoning_effort = "medium";
+      model_reasoning_effort = if isFramework then "low" else "medium";
       developer_instructions =
         "When writing git commits, use conventional commits. "
         + "When a Matt Pocock skill refers to the Skill tool or /skill-name, "
@@ -62,7 +64,7 @@ in
 
       approval_policy = "on-request";
       approvals_reviewer = "auto_review";
-      model = "gpt-6.2-astra";
+      model = if isFramework then "gpt-6.3-astra" else "gpt-6.2-astra";
       model_provider = "openai";
       sandbox_mode = "read-only";
       web_search = "cached";
