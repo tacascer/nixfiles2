@@ -60,6 +60,11 @@
     "flakes"
   ];
 
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+  };
+
   networking.hostName = "framework";
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
