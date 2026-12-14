@@ -24,10 +24,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    claude-mem = {
-      url = "github:thedotmack/claude-mem";
-      flake = false;
-    };
     ai-plugins = {
       url = "github:tacascer/ai-plugins";
       flake = false;

@@ -150,22 +150,6 @@
         "type": "github"
       }
     },
-    "claude-mem": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797046990,
-        "narHash": "sha256-Q2N+koHsM6RlgmT2vDwiJQSDXlbJryqgWMh80zE6h8E=",
-        "owner": "thedotmack",
-        "repo": "claude-mem",
-        "rev": "bf7a07ddbd38d2de7eb9844bb12d33e60540ee21",
-        "type": "github"
-      },
-      "original": {
-        "owner": "thedotmack",
-        "repo": "claude-mem",
-        "type": "github"
-      }
-    },
     "dank-qml-common": {
       "flake": false,
       "locked": {
@@ -668,7 +652,6 @@
         "ai-plugins": "ai-plugins",
         "anthropic-skills": "anthropic-skills",
         "blueprint": "blueprint",
-        "claude-mem": "claude-mem",
         "dms": "dms",
         "emilkowalski-skills": "emilkowalski-skills",
         "home-manager": "home-manager",
