@@ -31,3 +31,13 @@ _Avoid_: Reclamation, recovery
 **Assignment receipt**:
 The retained result identifying a particular workspace assignment and its reported outcome, used to support continuation and handoff.
 _Avoid_: Worktree path, latest assignment
+
+## Impeccable
+
+**Skill bundle**:
+the instructions, references, and launcher that an agent uses to run Impeccable. Each bundle specifies the **engine** version it requires.
+_Avoid_: engine
+
+**Engine**:
+the executable that runs Impeccable commands. Multiple **skill bundles** can share the same engine if they require the same version.
+_Avoid_: skill

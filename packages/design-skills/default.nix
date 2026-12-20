@@ -29,28 +29,33 @@ let
     "impeccable"
   ]
   ++ map installedName emilSkills;
-  engineVersion = "0.1.42";
+  engineVersion = lib.trim (builtins.readFile "${inputs.impeccable}/ENGINE_VERSION");
   engineTargets = {
-    x86_64-linux = {
-      target = "linux-x64";
-      sha256 = "13b32165c37a693bfc3f2a066f4f0ffe7941fa78740199ac3152f0ea8129a274";
-    };
-    aarch64-linux = {
-      target = "linux-arm64";
-      sha256 = "4c87027de8f631e97ff9ce35abf6c5a4589fb533fe13c5d0110e11a526b5b3f8";
-    };
-    aarch64-darwin = {
-      target = "darwin-arm64";
-      sha256 = "c040e2a2f1d766e37c0e94c46d64a6ef779bc083c2eb200cdefea4d567d0e4da";
-    };
+    x86_64-linux = "linux-x64";
+    aarch64-linux = "linux-arm64";
+    aarch64-darwin = "darwin-arm64";
   };
   engineTarget = engineTargets.${pkgs.stdenv.hostPlatform.system};
+  asset = "impeccable-${engineTarget}";
+  manifest = "${inputs.impeccable}/skill/scripts/engine-checksums.txt";
+  # Each release row contains the engine version, asset name, and SHA-256 digest.
+  rows = map (builtins.match "[[:space:]]*([^[:space:]]+)[[:space:]]+([^[:space:]]+)[[:space:]]+([[:xdigit:]]{64})[[:space:]]*") (
+    lib.splitString "\n" (builtins.readFile manifest)
+  );
+  matches = builtins.filter (
+    row: row != null && builtins.elemAt row 0 == engineVersion && builtins.elemAt row 1 == asset
+  ) rows;
+  engineChecksum =
+    if builtins.length matches == 1 then
+      builtins.elemAt (builtins.head matches) 2
+    else
+      throw "Expected one SHA-256 checksum for ${asset} v${engineVersion} in ${manifest}. Check the locked Impeccable release.";
   engine = pkgs.stdenvNoCC.mkDerivation {
     pname = "impeccable-engine";
     version = engineVersion;
     src = pkgs.fetchurl {
-      url = "https://github.com/pbakaus/impeccable/releases/download/engine-v${engineVersion}/impeccable-${engineTarget.target}";
-      inherit (engineTarget) sha256;
+      url = "https://github.com/pbakaus/impeccable/releases/download/engine-v${engineVersion}/${asset}";
+      sha256 = engineChecksum;
     };
     dontUnpack = true;
     nativeBuildInputs = lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.autoPatchelfHook ];
@@ -67,9 +72,6 @@ let
     };
   };
 in
-assert lib.assertMsg (
-  lib.trim (builtins.readFile "${inputs.impeccable}/ENGINE_VERSION") == engineVersion
-) "Update the Impeccable engine version and release checksums with its skill input";
 pkgs.runCommand "design-skills"
   {
     passthru = { inherit skillNames; };
@@ -114,8 +116,15 @@ pkgs.runCommand "design-skills"
       skill="$out/share/$provider/impeccable"
       chmod -R u+w "$skill"
       patchShebangs "$skill/scripts/impeccable"
-      mkdir -p "$skill/scripts/bin/${engineTarget.target}"
-      ln -s ${engine}/bin/impeccable "$skill/scripts/bin/${engineTarget.target}/impeccable"
+      mkdir -p "$skill/scripts/bin/${engineTarget}"
+      binary="$skill/scripts/bin/${engineTarget}/impeccable"
+      ln -s ${engine}/bin/impeccable "$binary"
+      expected=$(cat "$skill/scripts/VERSION")
+      actual=$("$binary" engine-probe)
+      if [ "$actual" != "impeccable-engine $expected" ]; then
+        echo "Impeccable $provider expects engine $expected, but the packaged binary reported '$actual'." >&2
+        exit 1
+      fi
     done
 
     mkdir -p "$out/share/licenses/design-skills"
