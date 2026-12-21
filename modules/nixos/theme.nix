@@ -62,6 +62,12 @@ in
       { config, ... }:
       {
         programs.zellij.settings.theme = "stylix";
+
+        # The pinned Stylix target still selects the theme through OpenCode 1’s TUI.
+        programs.opencode = lib.mkIf config.stylix.targets.opencode.enable {
+          tui = lib.mkForce { };
+          cli.theme.name = "stylix";
+        };
         stylix.targets.starship.enable = false;
 
         # The pinned Stylix Rofi target still uses the deprecated programs.rofi.font.
