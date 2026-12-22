@@ -7,6 +7,7 @@
 }:
 let
   system = pkgs.stdenv.hostPlatform.system;
+  isFramework = config.networking.hostName == "framework";
   has1Password = system == "x86_64-linux";
 
   unfreePkgs = import inputs.nixpkgs {
@@ -60,7 +61,22 @@ in
               }
             ];
 
-            binds = with config.lib.niri.actions; {
+            binds = with config.lib.niri.actions; lib.optionalAttrs isFramework {
+              "XF86AudioMute" = {
+                action = spawn "dms" "ipc" "call" "audio" "mute";
+                repeat = false;
+              };
+              "XF86AudioLowerVolume".action = spawn "dms" "ipc" "call" "audio" "decrement" "5";
+              "XF86AudioRaiseVolume".action = spawn "dms" "ipc" "call" "audio" "increment" "5";
+              "XF86AudioPrev".action = spawn "dms" "ipc" "call" "mpris" "previous";
+              "XF86AudioPlay" = {
+                action = spawn "dms" "ipc" "call" "mpris" "playPause";
+                repeat = false;
+              };
+              "XF86AudioNext".action = spawn "dms" "ipc" "call" "mpris" "next";
+              "XF86MonBrightnessDown".action = spawn "dms" "ipc" "call" "brightness" "decrement" "5";
+              "XF86MonBrightnessUp".action = spawn "dms" "ipc" "call" "brightness" "increment" "5";
+            } // {
               "Mod+Space".action = spawn "dms" "ipc" "call" "spotlight" "toggle";
               "Mod+L".action = spawn "dms" "ipc" "call" "lock" "lock";
               "Mod+Return".action = spawn "alacritty";
