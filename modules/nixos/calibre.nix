@@ -1,4 +1,5 @@
+{ flake, ... }:
 { pkgs, ... }:
 {
-  environment.systemPackages = [ pkgs.calibre ];
+  environment.systemPackages = [ flake.packages.${pkgs.stdenv.hostPlatform.system}.calibre-bin ];
 }
